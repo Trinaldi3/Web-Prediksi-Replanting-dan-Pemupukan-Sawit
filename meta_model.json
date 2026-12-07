@@ -1,0 +1,131 @@
+{
+  "fitur": [
+    "Umur_Tanaman",
+    "Area_Ha",
+    "Kerapatan_Pohon_Ha",
+    "N_pct",
+    "P_pct",
+    "K_pct",
+    "Ca_pct",
+    "Mg_pct",
+    "Year",
+    "Bulan_sin",
+    "Bulan_cos",
+    "Bibit_Lonsum",
+    "Bibit_PPKS",
+    "Bibit_PPKS_Sofc"
+  ],
+  "pakai_year": true,
+  "kolom_bibit": [
+    "Bibit_Lonsum",
+    "Bibit_PPKS",
+    "Bibit_PPKS_Sofc"
+  ],
+  "bibit_pilihan": [
+    "Lonsum",
+    "PPKS",
+    "PPKS/Sofc"
+  ],
+  "hara": [
+    "N_pct",
+    "P_pct",
+    "K_pct",
+    "Ca_pct",
+    "Mg_pct"
+  ],
+  "acuan": {
+    "N_pct": 2.5,
+    "P_pct": 0.15,
+    "K_pct": 1.0,
+    "Ca_pct": 0.5,
+    "Mg_pct": 0.25
+  },
+  "ambang_replanting": 20,
+  "umur_prima": 12,
+  "umur_menurun": 16,
+  "tol_gain": 0.03,
+  "tol_residual": 0.1,
+  "harapan_umur": {
+    "3": 0.5118,
+    "4": 0.8975,
+    "5": 1.2727,
+    "6": 1.5765,
+    "7": 1.6979,
+    "8": 1.6933,
+    "9": 1.625,
+    "10": 1.5106,
+    "11": 1.4792,
+    "12": 1.3556,
+    "13": 1.2723,
+    "14": 1.5026,
+    "15": 1.4861,
+    "16": 1.5042,
+    "17": 1.3537,
+    "18": 1.2282,
+    "19": 0.9811,
+    "20": 0.9108,
+    "21": 0.9082,
+    "22": 0.9998,
+    "23": 0.9961,
+    "24": 0.8392
+  },
+  "tahun_min": 2015,
+  "tahun_maks": 2024,
+  "rentang_input": {
+    "Umur_Tanaman": [
+      3.0,
+      24.0
+    ],
+    "Area_Ha": [
+      10.0,
+      35.0
+    ],
+    "Kerapatan_Pohon_Ha": [
+      55.375,
+      143.54166666666666
+    ],
+    "N_pct": [
+      1.71559082847165,
+      3.789652350499934
+    ],
+    "P_pct": [
+      0.1195683317835224,
+      0.1881144470540976
+    ],
+    "K_pct": [
+      0.5130983711384067,
+      2.091074860246862
+    ],
+    "Ca_pct": [
+      0.3274731762558661,
+      1.349744393963874
+    ],
+    "Mg_pct": [
+      0.110183307247642,
+      0.500861925637814
+    ],
+    "Year": [
+      2015.0,
+      2024.0
+    ]
+  },
+  "best_params": {
+    "n_estimators": 300,
+    "min_samples_split": 10,
+    "min_samples_leaf": 1,
+    "max_samples": null,
+    "max_leaf_nodes": 200,
+    "max_features": 1.0,
+    "max_depth": 12
+  },
+  "metrik_uji": {
+    "MAE": 0.0893899804788329,
+    "RMSE": 0.11613898857431404,
+    "R2": 0.9621982054971949
+  },
+  "metrik_oof": {
+    "MAE": 0.08546268969904036,
+    "RMSE": 0.11898194732711669,
+    "R2": 0.9572452626752387
+  }
+}

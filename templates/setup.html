@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model belum ditempatkan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="setup">
+    <h1>Aplikasi jalan, tetapi file model belum ada</h1>
+    <p>Server Flask sudah berjalan dengan baik. Yang kurang adalah file hasil Colab berikut di folder proyek (sejajar dengan <code>app.py</code>):</p>
+    <ul>
+      {% for f in hilang %}<li><code>{{ f }}</code></li>{% endfor %}
+    </ul>
+    <p>Cara mendapatkannya: jalankan seluruh notebook sampai sel <strong>3.9 Ekspor bahan aplikasi</strong>,
+       unduh <code>bahan_app.zip</code>, ekstrak, lalu salin <code>model_rf.pkl</code> dan <code>meta_model.json</code>
+       ke folder ini, dan <code>blok_terkini.csv</code> ke folder <code>data/</code>.</p>
+    <p>Setelah file ditempatkan, hentikan server (<kbd>Ctrl</kbd> + <kbd>C</kbd>) dan jalankan lagi, lalu muat ulang halaman ini.</p>
+  </main>
+</body>
+</html>

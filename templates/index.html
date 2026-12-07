@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPK Replanting dan Pemupukan Sawit</title>
+  <meta name="description" content="Sistem pendukung keputusan replanting dan pemupukan kelapa sawit berbasis Random Forest Regression.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path d="M16 29V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M16 14C16 8 11 4 4 4c0 6 4 10 12 10z" fill="currentColor" opacity=".9"/>
+      <path d="M16 14c0-6 5-10 12-10 0 6-4 10-12 10z" fill="currentColor" opacity=".55"/>
+      <path d="M16 21c0-4-3-7-8-7 0 4 3 7 8 7z" fill="currentColor" opacity=".7"/>
+      <path d="M16 21c0-4 3-7 8-7 0 4-3 7-8 7z" fill="currentColor" opacity=".4"/>
+    </svg>
+    <div class="brand-text"><strong>SPK Sawit</strong><span>Replanting dan pemupukan</span></div>
+  </div>
+  <nav class="tabs" aria-label="Menu utama">
+    <a href="#analisis" data-tab="analisis">Analisis blok</a>
+    <a href="#prioritas" data-tab="prioritas">Prioritas blok</a>
+    <a href="#model" data-tab="model">Tentang model</a>
+  </nav>
+</header>
+
+<div id="banner" class="banner" role="alert" hidden></div>
+
+<main>
+  <!-- ======================= TAB 1: ANALISIS ======================= -->
+  <section id="view-analisis" class="view" data-view="analisis">
+    <div class="layout">
+
+      <form id="form" class="panel form" autocomplete="off" novalidate>
+        <div class="panel-head">
+          <h2>Data blok</h2>
+          <div class="loader">
+            <label for="pilih-blok" class="sr-only">Muat data blok</label>
+            <select id="pilih-blok" disabled><option value="">Muat dari blok terkini…</option></select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Karakteristik blok</legend>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-umur">Umur tanaman <small>tahun</small></label>
+              <span id="chip-fase" class="chip">-</span>
+            </div>
+            <div class="pair">
+              <input type="range" id="rg-umur" min="0" max="30" step="1">
+              <input type="text" inputmode="decimal" id="in-umur" name="umur" class="num">
+            </div>
+            <p class="err" data-err="umur"></p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="in-area">Luas blok <small>ha</small></label>
+              <input type="text" inputmode="decimal" id="in-area" name="area" class="num">
+              <p class="err" data-err="area"></p>
+            </div>
+            <div class="field">
+              <label for="in-kerapatan">Kerapatan <small>pohon/ha</small></label>
+              <input type="text" inputmode="decimal" id="in-kerapatan" name="kerapatan" class="num">
+              <p class="err" data-err="kerapatan"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="lbl-bibit">Jenis bibit</span>
+            <div id="seg-bibit" class="seg" role="radiogroup" aria-labelledby="lbl-bibit"></div>
+            <p class="err" data-err="bibit"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hara daun <small>% bobot kering, garis tegak = nilai acuan</small></legend>
+          <div id="hara-wrap"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Waktu dan realisasi</legend>
+          <div class="row2">
+            <div class="field">
+              <label for="in-bulan">Periode</label>
+              <select id="in-bulan" name="bulan"></select>
+            </div>
+            <div class="field" id="field-tahun">
+              <label for="in-tahun">Tahun</label>
+              <input type="text" inputmode="numeric" id="in-tahun" name="tahun" class="num">
+              <p class="err" data-err="tahun"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-aktual">Produktivitas aktual <small>t/ha/bulan, opsional</small></label>
+            <input type="text" inputmode="decimal" id="in-aktual" name="aktual" class="num" placeholder="kosongkan jika belum ada">
+            <p class="err" data-err="aktual"></p>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Analisis blok</button>
+          <button type="button" id="btn-reset" class="btn">Kembalikan awal</button>
+        </div>
+        <p class="hint">Hasil diperbarui otomatis saat isian diubah.</p>
+      </form>
+
+      <section id="hasil" class="results" aria-live="polite">
+        <div class="placeholder">Memuat…</div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 2: PRIORITAS ======================= -->
+  <section id="view-prioritas" class="view" data-view="prioritas" hidden>
+    <div class="panel">
+      <div class="panel-head wrap">
+        <div>
+          <h2>Prioritas blok</h2>
+          <p class="sub" id="sub-prioritas"></p>
+        </div>
+        <input type="search" id="cari-blok" class="search" placeholder="Cari kode blok, mis. B005" aria-label="Cari blok">
+      </div>
+      <div id="chips-keputusan" class="chips" role="group" aria-label="Filter keputusan"></div>
+      <div id="prioritas-isi"></div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 3: MODEL ======================= -->
+  <section id="view-model" class="view" data-view="model" hidden>
+    <div id="model-isi"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  Kelompok 5 · 3 TIF · Machine Learning · Politeknik Caltex Riau.
+  Hasil aplikasi adalah alat bantu keputusan dan perlu divalidasi agronom.
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
